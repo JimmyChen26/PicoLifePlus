@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace CampusLifePlus.Forms;
@@ -25,7 +26,39 @@ public sealed class ModeSelectForm : Form
         Font = new Font("Microsoft JhengHei UI", 10);
         AutoScaleMode = AutoScaleMode.Dpi;
 
+        var icon = LoadAppIcon();
+        if (icon != null)
+        {
+            Icon = icon;
+        }
+
         BuildUi();
+    }
+
+    private static Icon? LoadAppIcon()
+    {
+        var possiblePaths = new[]
+        {
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "PicoLife.ico"),
+            Path.Combine(Application.StartupPath, "Assets", "PicoLife.ico")
+        };
+
+        foreach (var path in possiblePaths)
+        {
+            if (File.Exists(path))
+            {
+                return new Icon(path);
+            }
+        }
+
+        try
+        {
+            return Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private void BuildUi()
@@ -627,6 +660,12 @@ public sealed class ModeSelectForm : Form
             Font = new Font("Microsoft JhengHei UI", 10);
             AutoScaleMode = AutoScaleMode.Dpi;
 
+            var icon = ModeSelectForm.LoadAppIcon();
+            if (icon != null)
+            {
+                Icon = icon;
+            }
+
             ResetRelationItems();
             Controls.Add(BuildBody());
             LoadRelations();
@@ -1163,6 +1202,12 @@ public sealed class ModeSelectForm : Form
             ClientSize = new Size(460, 220);
             BackColor = Color.FromArgb(248, 250, 252);
             Font = new Font("Microsoft JhengHei UI", 10);
+
+            var icon = ModeSelectForm.LoadAppIcon();
+            if (icon != null)
+            {
+                Icon = icon;
+            }
 
             var title = new Label
             {

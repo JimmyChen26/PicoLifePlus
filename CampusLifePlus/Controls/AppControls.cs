@@ -2848,9 +2848,9 @@ public sealed class ExpenseControl : UserControl
         _currency.Items.AddRange(new object[] { "TWD", "USD", "JPY", "KRW", "CNY", "HKD", "EUR", "GBP", "AUD", "CAD", "SGD", "THB" });
         _currency.SelectedItem = "TWD";
 
-        _fetchRateButton.Text = "抓匯率";
-        _fetchRateButton.Width = 86;
-        _fetchRateButton.Height = 36;
+        _fetchRateButton.Text = "更新";
+        _fetchRateButton.Width = 82;
+        _fetchRateButton.Height = 34;
         _fetchRateButton.FlatStyle = FlatStyle.Flat;
         _fetchRateButton.BackColor = Color.FromArgb(239, 246, 255);
         _fetchRateButton.ForeColor = Color.FromArgb(30, 64, 175);
@@ -2870,7 +2870,14 @@ public sealed class ExpenseControl : UserControl
 
     private Control CurrencySection()
     {
-        var box = new Panel { Width = 330, Height = 104, BackColor = Color.White, Margin = new Padding(0, 0, 0, 12) };
+        var box = new Panel
+        {
+            Width = 330,
+            Height = 128,
+            BackColor = Color.White,
+            Margin = new Padding(0, 0, 0, 12)
+        };
+
         box.Controls.Add(new Label
         {
             Text = "幣別 / 匯率",
@@ -2880,32 +2887,61 @@ public sealed class ExpenseControl : UserControl
             ForeColor = Color.FromArgb(51, 65, 85)
         });
 
-        var row = new FlowLayoutPanel
+        var grid = new TableLayoutPanel
         {
             Left = 0,
-            Top = 32,
+            Top = 30,
             Width = 330,
-            Height = 38,
-            WrapContents = false,
+            Height = 66,
+            ColumnCount = 3,
+            RowCount = 2,
             BackColor = Color.White
         };
-        row.Controls.Add(_currency);
-        row.Controls.Add(new Label
+
+        grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 86));
+        grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142));
+        grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 92));
+        grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
+        grid.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+        grid.Controls.Add(new Label
         {
-            Text = "→ NT$",
-            Width = 56,
-            Height = 36,
-            TextAlign = ContentAlignment.MiddleCenter,
+            Text = "幣別",
+            Dock = DockStyle.Fill,
+            Font = new Font("Microsoft JhengHei UI", 9, FontStyle.Bold),
             ForeColor = Color.FromArgb(71, 85, 105),
-            Font = new Font("Microsoft JhengHei UI", 9, FontStyle.Bold)
-        });
-        row.Controls.Add(_rateToTwd);
-        row.Controls.Add(_fetchRateButton);
+            TextAlign = ContentAlignment.MiddleLeft
+        }, 0, 0);
+
+        grid.Controls.Add(new Label
+        {
+            Text = "1 外幣 = NT$",
+            Dock = DockStyle.Fill,
+            Font = new Font("Microsoft JhengHei UI", 9, FontStyle.Bold),
+            ForeColor = Color.FromArgb(71, 85, 105),
+            TextAlign = ContentAlignment.MiddleLeft
+        }, 1, 0);
+
+        _currency.Dock = DockStyle.Fill;
+        _currency.Margin = new Padding(0, 2, 8, 2);
+
+        _rateToTwd.Dock = DockStyle.Fill;
+        _rateToTwd.Margin = new Padding(0, 2, 8, 2);
+
+        _fetchRateButton.Dock = DockStyle.Fill;
+        _fetchRateButton.Margin = new Padding(0, 2, 0, 2);
+
+        grid.Controls.Add(_currency, 0, 1);
+        grid.Controls.Add(_rateToTwd, 1, 1);
+        grid.Controls.Add(_fetchRateButton, 2, 1);
 
         _convertedHint.Left = 0;
-        _convertedHint.Top = 72;
+        _convertedHint.Top = 98;
+        _convertedHint.Width = 330;
+        _convertedHint.Height = 26;
+
         box.Controls.Add(_convertedHint);
-        box.Controls.Add(row);
+        box.Controls.Add(grid);
         return box;
     }
 
@@ -7900,8 +7936,14 @@ public sealed class CalendarControl : UserControl
             ForeColor = inCurrentMonth ? Color.FromArgb(71, 85, 105) : Color.FromArgb(148, 163, 184),
             BackColor = Color.Transparent,
             TextAlign = ContentAlignment.MiddleLeft,
-            AutoEllipsis = true
+            AutoEllipsis = true,
+            Cursor = Cursors.Hand
         };
+
+        // 日期文字本身也是子控制項；如果只綁 Panel.Click，點在日期文字上不會觸發選取。
+        dateLine.Cursor = Cursors.Hand;
+        dateLine.Click += (_, _) => SelectDay(day);
+        lunarLine.Click += (_, _) => SelectDay(day);
 
         dateHeader.Controls.Add(lunarLine);
         dateHeader.Controls.Add(dateLine);
@@ -7969,16 +8011,23 @@ public sealed class CalendarControl : UserControl
 
         if (visibleRows.Count > 2)
         {
-            eventArea.Controls.Add(new Label
+            var more = new Label
             {
                 Text = $"＋ 還有 {visibleRows.Count - 2} 件",
                 Height = 24,
                 Width = 180,
                 ForeColor = Color.FromArgb(37, 99, 235),
-                Font = new Font("Microsoft JhengHei UI", 9, FontStyle.Bold),
+                Font = new Font("Microsoft JhengHei UI", 9, FontStyle.Bold | FontStyle.Underline),
                 BackColor = Color.Transparent,
-                AutoEllipsis = true
-            });
+                AutoEllipsis = true,
+                Cursor = Cursors.Hand
+            };
+
+            // 這個 Label 之前沒有 Click，所以點「還有 N 件」看起來沒有反應。
+            // 現在點它會選取當天，右側「當日行程」會列出完整事件。
+            more.Click += (_, _) => SelectDay(day);
+            more.DoubleClick += (_, _) => ShowDayEventListDialog(day, visibleRows);
+            eventArea.Controls.Add(more);
         }
 
         eventArea.Resize += (_, _) => ResizeEventChips(eventArea);
@@ -7988,7 +8037,102 @@ public sealed class CalendarControl : UserControl
         cell.Click += (_, _) => SelectDay(day);
         dateHeader.Click += (_, _) => SelectDay(day);
         eventArea.Click += (_, _) => SelectDay(day);
+        cell.DoubleClick += (_, _) => ShowDayEventListDialog(day, visibleRows);
+        dateHeader.DoubleClick += (_, _) => ShowDayEventListDialog(day, visibleRows);
+        eventArea.DoubleClick += (_, _) => ShowDayEventListDialog(day, visibleRows);
         return cell;
+    }
+
+    private void ShowDayEventListDialog(DateTime day, List<DataRow> rows)
+    {
+        var realRows = rows
+            .Where(x => RowText(x, 5) != "Holiday" && RowText(x, 5) != "LunarHoliday")
+            .OrderBy(x => RowText(x, 2))
+            .ToList();
+
+        if (realRows.Count == 0)
+        {
+            SelectDay(day);
+            return;
+        }
+
+        using var dialog = new Form
+        {
+            Text = $"{day:yyyy-MM-dd} 當日行程",
+            StartPosition = FormStartPosition.CenterParent,
+            Size = new Size(520, 640),
+            MinimumSize = new Size(480, 520),
+            Font = new Font("Microsoft JhengHei UI", 10),
+            BackColor = Color.White,
+            AutoScaleMode = AutoScaleMode.Dpi
+        };
+
+        var root = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 3,
+            Padding = new Padding(22, 18, 22, 18),
+            BackColor = Color.White
+        };
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
+
+        root.Controls.Add(new Label
+        {
+            Dock = DockStyle.Fill,
+            Text = $"{day:yyyy-MM-dd}  共有 {realRows.Count} 件行程",
+            Font = new Font("Microsoft JhengHei UI", 15, FontStyle.Bold),
+            ForeColor = Color.FromArgb(15, 23, 42),
+            TextAlign = ContentAlignment.MiddleLeft
+        }, 0, 0);
+
+        var list = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.TopDown,
+            WrapContents = false,
+            AutoScroll = true,
+            BackColor = Color.FromArgb(248, 250, 252),
+            Padding = new Padding(10)
+        };
+
+        foreach (var row in realRows)
+        {
+            var chip = MakeEventChip(row, compact: false);
+            chip.Width = 430;
+            chip.Margin = new Padding(0, 0, 0, 10);
+            list.Controls.Add(chip);
+        }
+
+        list.Resize += (_, _) =>
+        {
+            foreach (Control c in list.Controls)
+            {
+                c.Width = Math.Max(280, list.ClientSize.Width - 24);
+            }
+        };
+
+        var footer = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.RightToLeft,
+            WrapContents = false,
+            BackColor = Color.White,
+            Padding = new Padding(0, 10, 0, 0)
+        };
+
+        var close = Ui.SecondaryButton("關閉");
+        close.Width = 100;
+        close.Height = 38;
+        close.Click += (_, _) => dialog.Close();
+        footer.Controls.Add(close);
+
+        root.Controls.Add(list, 0, 1);
+        root.Controls.Add(footer, 0, 2);
+        dialog.Controls.Add(root);
+        dialog.ShowDialog(this);
     }
 
     private static string HolidayIllustration(List<HolidayInfo> holidays)

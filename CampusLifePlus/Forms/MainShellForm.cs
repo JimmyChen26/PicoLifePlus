@@ -1,4 +1,5 @@
 using System.Data;
+using System.IO;
 using CampusLifePlus.Controls;
 using CampusLifePlus.Models;
 using CampusLifePlus.Services;
@@ -51,12 +52,97 @@ public sealed class MainShellForm : Form
         BackColor = Color.White;
         AutoScaleMode = AutoScaleMode.Dpi;
 
+        var icon = LoadAppIcon();
+        if (icon != null)
+        {
+            Icon = icon;
+        }
+
         Controls.Add(_main);
         Controls.Add(_side);
         Controls.Add(Header());
 
         BuildSidebar();
         ShowControl("Dashboard", new DashboardControl(_session));
+    }
+
+    private static Icon? LoadAppIcon()
+    {
+        var possiblePaths = new[]
+        {
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "PicoLife.ico"),
+            Path.Combine(Application.StartupPath, "Assets", "PicoLife.ico")
+        };
+
+        foreach (var path in possiblePaths)
+        {
+            if (File.Exists(path))
+            {
+                return new Icon(path);
+            }
+        }
+
+        try
+        {
+            return Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static Image? LoadLogoImage()
+    {
+        var possiblePaths = new[]
+        {
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "picolife_logo_full.png"),
+            Path.Combine(Application.StartupPath, "Assets", "picolife_logo_full.png")
+        };
+
+        foreach (var path in possiblePaths)
+        {
+            if (!File.Exists(path)) continue;
+
+            try
+            {
+                using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                using var image = Image.FromStream(stream);
+                return new Bitmap(image);
+            }
+            catch
+            {
+                // 圖片讀取失敗時改用文字 Logo，不讓整個主畫面壞掉。
+            }
+        }
+
+        return null;
+    }
+
+    private static Control BuildHeaderLogo()
+    {
+        var logoImage = LoadLogoImage();
+
+        if (logoImage != null)
+        {
+            return new PictureBox
+            {
+                Image = logoImage,
+                Width = 160,
+                Height = 42,
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Margin = new Padding(0, 0, 18, 0),
+                BackColor = Color.Transparent
+            };
+        }
+
+        var fallback = Ui.Label("PicoLife+", 18, true);
+        fallback.Width = 130;
+        fallback.Height = 42;
+        fallback.Margin = new Padding(0, 0, 18, 0);
+        fallback.ForeColor = Color.FromArgb(30, 64, 175);
+        fallback.TextAlign = ContentAlignment.MiddleLeft;
+        return fallback;
     }
 
     private Control Header()
@@ -69,12 +155,7 @@ public sealed class MainShellForm : Form
             Padding = new Padding(18, 12, 18, 8)
         };
 
-        var title = Ui.Label("PicoLife+", 18, true);
-        title.Width = 130;
-        title.Height = 42;
-        title.Margin = new Padding(0, 0, 18, 0);
-        title.ForeColor = Color.FromArgb(30, 64, 175);
-        title.TextAlign = ContentAlignment.MiddleLeft;
+        var title = BuildHeaderLogo();
 
         var logout = Ui.Button("登出");
         logout.Width = 82;
@@ -518,6 +599,12 @@ public sealed class MainShellForm : Form
             ClientSize = new Size(460, 220);
             BackColor = Color.FromArgb(248, 250, 252);
             Font = new Font("Microsoft JhengHei UI", 10);
+
+            var icon = MainShellForm.LoadAppIcon();
+            if (icon != null)
+            {
+                Icon = icon;
+            }
 
             var title = new Label
             {

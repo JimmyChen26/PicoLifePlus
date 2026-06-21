@@ -1,6 +1,7 @@
 using CampusLifePlus.Services;
 using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace CampusLifePlus.Forms;
@@ -46,10 +47,42 @@ public sealed class LoginForm : Form
         Font = new Font("Microsoft JhengHei UI", 10);
         AutoScaleMode = AutoScaleMode.Dpi;
 
+        var icon = LoadAppIcon();
+        if (icon != null)
+        {
+            Icon = icon;
+        }
+
         _role.Items.AddRange(new object[] { "Student", "Parent", "Admin" });
         _role.SelectedIndex = 0;
 
         BuildUi();
+    }
+
+    private static Icon? LoadAppIcon()
+    {
+        var possiblePaths = new[]
+        {
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "PicoLife.ico"),
+            Path.Combine(Application.StartupPath, "Assets", "PicoLife.ico")
+        };
+
+        foreach (var path in possiblePaths)
+        {
+            if (File.Exists(path))
+            {
+                return new Icon(path);
+            }
+        }
+
+        try
+        {
+            return Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private void BuildUi()
