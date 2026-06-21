@@ -1,12 +1,12 @@
 # PicoLife+ 小日通
 
-<p align="center">
-  <img src="Assets/picolife_logo_full.png" alt="PicoLife+ Logo" width="420">
-</p>
+<img width="520" height="127" alt="picolife_logo_full" src="https://github.com/user-attachments/assets/f4cc7d01-2329-4a65-bb2d-79fe1a3c5f5f" />
+
 
 PicoLife+ 是一套以 **學生生活管理** 為核心，並延伸支援 **家長查看、家庭共享、伴侶共享** 的 Windows Forms 生活管理系統。
 系統透過「模式切換」與「資料範圍」設計，讓同一個使用者可以在不同生活情境中切換資料視角，避免個人、家庭與伴侶資料混在一起。
 
+<img width="512" height="512" alt="picolife_app_icon" src="https://github.com/user-attachments/assets/5f9f71ff-fcc4-4bb0-bae3-52206d79a82c" />
 ---
 
 ## 專案特色
