@@ -6,7 +6,6 @@
 PicoLife+ 是一套以 **學生生活管理** 為核心，並延伸支援 **家長查看、家庭共享、伴侶共享** 的 Windows Forms 生活管理系統。
 系統透過「模式切換」與「資料範圍」設計，讓同一個使用者可以在不同生活情境中切換資料視角，避免個人、家庭與伴侶資料混在一起。
 
-<img width="512" height="512" alt="picolife_app_icon" src="https://github.com/user-attachments/assets/5f9f71ff-fcc4-4bb0-bae3-52206d79a82c" />
 ---
 
 ## 專案特色
@@ -128,7 +127,8 @@ Assets/picolife_logo_full.png
 
 登入入口提供角色選擇、帳號密碼登入、顯示密碼與註冊新帳號功能。左側以深色品牌區塊展示 PicoLife+ 小日通的定位、使用流程與預設體驗帳號，右側則是主要登入表單。
 
-![登入入口](docs/images/login.png)
+<img width="596" height="374" alt="螢幕擷取畫面 2026-06-21 171654" src="https://github.com/user-attachments/assets/db1b9158-6295-416f-97b5-4e58def6a893" />
+
 
 主要功能：
 
@@ -145,7 +145,11 @@ Assets/picolife_logo_full.png
 
 登入成功後，系統會根據目前使用者角色與已建立的關係，顯示可進入的功能模式。學生可以進入學生模式、家庭模式、伴侶模式與關係管理；家長則可以進入家長模式、查看學生模式、家庭模式、伴侶模式與關係管理。
 
-![模式選擇](docs/images/mode-select-student.png)
+<img width="1279" height="648" alt="螢幕擷取畫面 2026-06-21 171749" src="https://github.com/user-attachments/assets/7b5a6554-6710-4036-97fa-dbfa618943af" />
+這是學生模式會看到的
+
+<img width="1279" height="615" alt="螢幕擷取畫面 2026-06-21 171821" src="https://github.com/user-attachments/assets/8258ea90-1aeb-441b-815a-73f3a0639d87" />
+這是家長模式會看到的
 
 主要功能：
 
@@ -161,7 +165,8 @@ Assets/picolife_logo_full.png
 
 關係管理可以新增或解除家庭與伴侶關係。學生可以新增伴侶，並在成年後將帳號轉成家長帳號；家長可以管理孩子、共同家長與伴侶關係。
 
-![模式選擇與關係管理](docs/images/mode-select-relationship.png)
+<img width="465" height="277" alt="螢幕擷取畫面 2026-06-21 172023" src="https://github.com/user-attachments/assets/0a0a08da-5186-463e-be18-ae07b9290abc" />
+
 
 主要功能：
 
@@ -178,7 +183,8 @@ Assets/picolife_logo_full.png
 
 Dashboard 會整合當月收支、預算使用率、今日行程、支出分類與近期記帳明細，讓使用者一進入系統就能掌握目前生活狀態。
 
-![Dashboard 總覽](docs/images/dashboard.png)
+<img width="1279" height="758" alt="螢幕擷取畫面 2026-06-21 172053" src="https://github.com/user-attachments/assets/7e0de66d-0bbe-47cd-b9ee-ffd7546582c0" />
+
 
 主要功能：
 
@@ -194,11 +200,13 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 行事曆支援月曆檢視、年份與月份切換、事件新增、生日提醒、生理期預測與多事件日期展開。
 
-![行事曆](docs/images/calendar.png)
+<img width="1279" height="766" alt="螢幕擷取畫面 2026-06-21 172125" src="https://github.com/user-attachments/assets/e4102c20-0469-49ae-b0f3-505a0cd42b7b" />
+
 
 主要功能：
 
 * 可新增 `Personal`、`Family`、`Couple` 事件。
+* 可新增 `生理期` 事件。
 * 支援家庭聚餐、讀書會、紀念日、繳費提醒等事件。
 * 多事件日期會顯示「還有 N 件」，可點選查看完整清單。
 * 右側顯示選取日期的完整當日行程。
@@ -210,7 +218,18 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 記帳管理提供快速記帳、收入 / 支出切換、分類、幣別匯率、常用金額、常用分類與明細分析。
 
-![記帳管理](docs/images/expense.png)
+<img width="1279" height="745" alt="螢幕擷取畫面 2026-06-21 172236" src="https://github.com/user-attachments/assets/c4ae9557-eb8a-4b6f-b054-2cdce29b600c" />
+總覽的樣子
+
+
+<img width="1276" height="749" alt="螢幕擷取畫面 2026-06-21 172322" src="https://github.com/user-attachments/assets/d6e98b7a-38c4-4a37-ac49-21b045995ecb" />
+明細的樣子，每個月有主題色
+
+<img width="1279" height="761" alt="螢幕擷取畫面 2026-06-21 172410" src="https://github.com/user-attachments/assets/25067d26-565d-40cc-8aa3-bf9520f9a0d9" />
+年度分析的樣子
+
+<img width="1278" height="737" alt="螢幕擷取畫面 2026-06-21 172511" src="https://github.com/user-attachments/assets/ad4cf66d-5436-4e4d-858f-57804f7cfe0b" />
+存款分析的樣子
 
 主要功能：
 
@@ -226,7 +245,8 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 預算分析提供本月預算設定、使用率、支出分類圓餅圖與預算分析重點。
 
-![預算分析](docs/images/budget.png)
+<img width="1275" height="764" alt="螢幕擷取畫面 2026-06-21 172605" src="https://github.com/user-attachments/assets/a73cb7bf-96a3-418e-9ae6-1f57ce597a60" />
+
 
 主要功能：
 
@@ -242,7 +262,8 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 待辦任務中心支援新增、編輯、刪除、狀態切換、提醒與預估費用。
 
-![待辦任務中心](docs/images/todo.png)
+<img width="1279" height="748" alt="螢幕擷取畫面 2026-06-21 172634" src="https://github.com/user-attachments/assets/c199a120-b024-499d-8bea-09d602e7daeb" />
+
 
 主要功能：
 
@@ -258,7 +279,8 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 課表管理以週課表方式呈現學生課程，支援學期切換、週次切換、日期選擇與課程新增 / 修改。
 
-![課表管理](docs/images/course.png)
+<img width="1279" height="763" alt="螢幕擷取畫面 2026-06-21 172713" src="https://github.com/user-attachments/assets/584434c2-528d-407a-950a-84c7e17010cc" />
+
 
 主要功能：
 
@@ -274,7 +296,8 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 甘特圖會根據待辦任務的開始日與到期日，以時間軸方式呈現任務進度。
 
-![甘特圖](docs/images/gantt.png)
+<img width="1277" height="758" alt="螢幕擷取畫面 2026-06-21 172743" src="https://github.com/user-attachments/assets/eefe3800-305d-4efe-bd80-0c9e7ff385a9" />
+
 
 主要功能：
 
@@ -289,7 +312,8 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 成就中心會根據使用者的操作紀錄與生活管理成果，自動解鎖成就。
 
-![成就中心](docs/images/achievement.png)
+<img width="1279" height="760" alt="螢幕擷取畫面 2026-06-21 172808" src="https://github.com/user-attachments/assets/b85582c0-c50e-48ed-a56f-e6cd57544713" />
+
 
 主要功能：
 
@@ -304,7 +328,8 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 獎勵訊息中心透過點數與寵物互動，增加使用者持續記錄生活的動機。
 
-![獎勵訊息中心](docs/images/reward.png)
+<img width="1279" height="759" alt="螢幕擷取畫面 2026-06-21 172837" src="https://github.com/user-attachments/assets/27f23186-8e9c-4fdd-91a2-f7e00a37c94f" />
+
 
 主要功能：
 
@@ -320,7 +345,8 @@ Dashboard 會整合當月收支、預算使用率、今日行程、支出分類�
 
 家庭佈告欄可以讓家庭成員張貼便利貼，例如提醒、鼓勵、關心、考試提醒或生活小事項。
 
-![家庭佈告欄](docs/images/family-board.png)
+<img width="1277" height="754" alt="螢幕擷取畫面 2026-06-21 172908" src="https://github.com/user-attachments/assets/78f3f735-7451-47e9-849a-326708622c30" />
+
 
 主要功能：
 
